@@ -1,0 +1,9 @@
+{%- assign c = include.project -%}
+{%- if c.cover and c.cover != "" -%}
+<img class="project__media" src="{{ c.cover | relative_url }}" alt="Cover image of {{ c.title }}"{% if include.lazy %} loading="lazy"{% endif %}>
+{%- else -%}
+<div class="project__media project__media--placeholder" role="img" aria-label="Cover image for {{ c.title }} coming soon">
+<span class="project__placeholder-name" aria-hidden="true">{{ c.title | upcase }}</span>
+<span class="project__placeholder-note" aria-hidden="true">cover coming soon</span>
+</div>
+{%- endif -%}

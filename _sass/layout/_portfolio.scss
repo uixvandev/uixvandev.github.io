@@ -23,6 +23,7 @@
     inset 0 -1px 0 rgba(20, 40, 75, 0.05), 0 1px 2px rgba(20, 40, 75, 0.08),
     0 24px 44px -24px rgba(20, 40, 75, 0.38);
   --radius: 20px;
+  --glass-sheen: rgba(255, 255, 255, 0.5);
 }
 
 html[data-theme="dark"] {
@@ -41,6 +42,8 @@ html[data-theme="dark"] {
   --glass-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  /* softer sheen on dark glass so light text keeps AA contrast */
+  --glass-sheen: rgba(255, 255, 255, 0.1);
 }
 
 @mixin glass-panel {
@@ -51,20 +54,23 @@ html[data-theme="dark"] {
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
+  isolation: isolate;
   transition:
     transform 0.35s ease,
     box-shadow 0.35s ease;
 
-  /* glossy sheen across the top-left: the "glass" read */
+  /* glossy sheen across the top-left: the "glass" read.
+     z-index -1 keeps it above the panel background but under the text. */
   &::before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: -1;
     border-radius: inherit;
     pointer-events: none;
     background: linear-gradient(
       120deg,
-      rgba(255, 255, 255, 0.5) 0%,
+      var(--glass-sheen) 0%,
       rgba(255, 255, 255, 0) 40%
     );
   }
@@ -537,7 +543,7 @@ body {
 .home__content .card--split {
   display: grid;
   grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
-  gap: 1.5rem 2rem;
+  gap: 0 2rem;
   align-items: start;
 
   h2 {
@@ -546,12 +552,17 @@ body {
 
   > :not(h2) {
     grid-column: 2;
+    margin-top: 0;
   }
 }
 
 @media (max-width: 720px) {
   .home__content .card--split {
     grid-template-columns: 1fr;
+
+    h2 {
+      margin-bottom: 0.75rem;
+    }
 
     > :not(h2) {
       grid-column: auto;
@@ -672,6 +683,20 @@ body {
   }
 }
 
+/* Project cards sit inside a glass card. A second blur on top of the first
+   lifts the dark background too far for the soft text, so nested cards skip
+   the blur and use a lighter tint in dark mode (keeps AA contrast). */
+.home__content .card .project {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="dark"] .home__content .card .project {
+  --glass-top: rgba(255, 255, 255, 0.02);
+  --glass-bottom: rgba(255, 255, 255, 0);
+  --glass-sheen: rgba(255, 255, 255, 0.03);
+}
+
 .project__media {
   display: block;
   width: 100%;
@@ -680,6 +705,170 @@ body {
   border-radius: 12px;
   border: 1px solid var(--glass-edge);
   margin: 0 0 0.9rem;
+}
+
+/* Cover placeholder: shown until a project has a real cover image.
+   Reuses the grid ground and pixel name so it reads as part of the site,
+   and says plainly that the cover is still to come. */
+.project__media--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.project__placeholder-name {
+  font-family: "Silkscreen", "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.project__placeholder-note {
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+/* Project page header: text leads, the cover supports it from the side */
+.home__content .project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+
+  .project__media {
+    margin: 0;
+  }
+}
+
+/* Page names that live inside the first card instead of a separate hero box
+   (projects list and project pages) */
+.home__content .hero__name {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0.4em 0 0.9em;
+}
+
+.home__content .project-head__lead {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .home__content .project-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Project page body: one card, sections divided by a hairline.
+   Heading on the left, content on the right, as in the split cards. */
+.home__content .project-detail:hover {
+  transform: none;
+}
+
+.home__content .project-section,
+.home__content .project-nav {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-soft) 25%, transparent);
+}
+
+.home__content .project-section {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: start;
+
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  > :not(h2) {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  > .chips {
+    margin-bottom: 0.9rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .home__content .project-section {
+    grid-template-columns: 1fr;
+
+    h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    > :not(h2) {
+      grid-column: auto;
+    }
+  }
+}
+
+/* Project page footer: previous, all, and next project */
+.home__content .project-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home__content .project-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 44px;
+  font-weight: 700;
+
+  .hint {
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+.home__content .project-nav__link--all {
+  text-align: center;
+}
+
+.home__content .project-nav__link--all:first-child {
+  grid-column: 2;
+}
+
+.home__content .project-nav__link:last-child:not(.project-nav__link--all) {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .home__content .project-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .home__content .project-nav__link,
+  .home__content .project-nav__link--all,
+  .home__content .project-nav__link--all:first-child,
+  .home__content .project-nav__link:last-child:not(.project-nav__link--all) {
+    grid-column: auto;
+    text-align: left;
+  }
 }
 
 /* Links inside cards: underline with the ink, accent on hover */

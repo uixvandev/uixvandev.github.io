@@ -12,7 +12,7 @@ redirect_from:
 
 <p class="note">about me</p>
 
-As an Information Systems graduate with a strong interest in mobile intelligent systems and agentic AI, I aim to explore how AI-driven decision support can enhance early-stage product development and human-AI collaboration. Over the past years, I have integrated technical development with user-centered design and real product execution as a mobile developer and CTO. My experience building AI-enhanced applications has strengthened my interest in research on mobile AI agents, product reasoning systems, and Human-AI interaction.
+I am an Information Systems graduate who designs and builds applications with LLM integration end to end, from the user interface to backend services. I am currently the first IT hire at a dental clinic group with 8 branches, building its internal systems from scratch. I am preparing for graduate study in applied AI, where I want to build AI applications that are reliable and that people can understand and trust.
 
 </section>
 
@@ -35,11 +35,13 @@ As an Information Systems graduate with a strong interest in mobile intelligent 
 
 ## Research Interests {#research}
 
+<p><strong>Applied Artificial Intelligence and Intelligent Systems</strong>, with an emphasis on practical, trustworthy, and human-centered AI.</p>
+
 <ul class="tags">
-  <li><i class="fas fa-diagram-project" aria-hidden="true"></i>Mobile Agentic AI</li>
-  <li><i class="fas fa-mobile-screen" aria-hidden="true"></i>Mobile Intelligent Systems</li>
+  <li><i class="fas fa-layer-group" aria-hidden="true"></i>LLM-based Applications</li>
+  <li><i class="fas fa-diagram-project" aria-hidden="true"></i>AI Agents</li>
+  <li><i class="fas fa-comments" aria-hidden="true"></i>Reliable Conversational Systems</li>
   <li><i class="fas fa-user-group" aria-hidden="true"></i>Human-AI Interaction</li>
-  <li><i class="fas fa-handshake" aria-hidden="true"></i>Collaborative AI</li>
 </ul>
 
 </section>
@@ -48,40 +50,11 @@ As an Information Systems graduate with a strong interest in mobile intelligent 
 
 ## Projects {#projects}
 
-<div class="project-grid" markdown="1">
-
-<article class="glass project" markdown="1">
-
-<img class="project__media" src="/images/teamly.jpg" alt="Teamly">
-
-### Teamly
-
-**CTO / Co-Founder** · AI-powered founder matching platform
-
-Uses AI (embeddings, scoring, profile matching) to form complementary startup teams.
-
-</article>
-
-<article class="glass project" markdown="1">
-
-### Appskep
-
-**UI/UX Designer & iOS Developer** · Nursing exam learning app
-
-Mobile learning app for Indonesian nursing students preparing for UKOM, with tryout questions, explanations, and AI scoring.
-
-</article>
-
-<article class="glass project" markdown="1">
-
-### Undergraduate Thesis
-
-**Developer & Researcher** · Mobile UKOM learning system
-
-An iOS learning app built with SwiftUI and Golang, using the Gemini API for personalized learning.
-
-</article>
-
+<div class="project-grid">
+{% assign featured = site.portfolio | sort: "order" %}
+{% for project in featured limit: 3 %}
+{% include project-card.html project=project %}
+{% endfor %}
 </div>
 
 [All projects](/projects/)
@@ -101,7 +74,7 @@ _Aug 2021 – Apr 2026_
   - _Mobile & Systems:_ Mobile Technology Programming, Multiplatform Programming, Cloud Computing, Software Engineering.
   - _Research & Interaction:_ Human and Computer Interaction, Research Methods.
 - **MSIB Program at Infinite Learning Indonesia (Remote):** Completed Non-Degree Professional Training in Android Mobile Application Development (Aug 2023 – Dec 2023).
-- **Undergraduate Thesis:** Developed an iOS-based Exam Competency learning app using SwiftUI, Golang, React, and Gemini API to enhance accessibility and user experience.
+- **Undergraduate Thesis:** "Development of an iOS-Based Mobile Application for UKOM Learning Access at PT Aplikasi Kriya Pratama." Supervisor: Husnil Kamil, M.T. ([project page](/portfolio/02-askep-thesis/))
 
 </section>
 
@@ -110,7 +83,7 @@ _Aug 2021 – Apr 2026_
 ## Publications {#publications}
 
 **[1] Empowerment of Inter-Student Achievements as a Form of Manifestation "Mapres Copy Mapres" Sustainable**  
-**Irfan Wahendra**, et al.  
+Nadila Rizky Amelia, **Irfan Wahendra**, Stefani Wijaya, and Jefril Rahmadoni  
 _Proceedings of the International Conference on Entrepreneurship, Leadership and Business Innovation (ICELBI 2022)_. Atlantis Press.  
 DOI: [10.2991/978-94-6463-350-4_34](https://doi.org/10.2991/978-94-6463-350-4_34)
 
@@ -123,28 +96,25 @@ DOI: [10.2991/978-94-6463-350-4_34](https://doi.org/10.2991/978-94-6463-350-4_34
 **GAIA Dental Clinic**, IT Development Officer  
 _Aug 2026 – Present_
 
-- Pioneered IT development at a dental clinic group with more than seven branches across Indonesia.
-- Built a system for the clinic group on a microservices architecture and carried it through every stage: requirements analysis, planning, system design, implementation, testing, and delivery to end users.
+- First IT hire for a dental clinic group with 8 branches, building internal systems and infrastructure from scratch.
+- Developing a microservices-based internal platform (Spring Boot, PostgreSQL), covering requirements analysis, system architecture, backend implementation, and integration.
+- Built and deployed a digital attendance system now used by about 160 employees across 9 locations, replacing manual review of about 8,300 WhatsApp photo reports per month.
 
-**Teamly**, CTO / Co-Founder  
-_Sep 2025 – Present_
-
-- Led the research and development of an AI-driven system architecture for startup team matching, improving profile mapping accuracy by 80% through algorithmic optimization.
-- Developed an LLM-based recommendation algorithm (Gemini & OpenAI) focusing on prompt engineering research, achieving a 100% validation success rate (n=20) during the beta testing phase.
-- Optimized technical resource efficiency by implementing automated workflows, effectively accelerating co-founder search iteration cycles by 35% while reducing operational costs.
-
-**Appskep**, UI/UX Designer  
+**Appskep**, UI/UX Designer / Product Designer  
 _Aug 2022 – Aug 2026_
 
-- Directed the design research and development cycle for 5+ cross-platform digital products in the healthcare and education sectors by applying User-Centered Design (UCD) methodologies.
-- Engineered a standardized Design System that improved the Software Development Life Cycle (SDLC) efficiency by 50% through component modularity and design-to-code consistency.
-- Analyzed user behavior and designed data-driven interfaces for a large-scale digital health platform serving 200,000+ users, focusing on cognitive load reduction and system accessibility.
+- Designed interfaces for a digital platform serving 200,000+ users, focusing on accessibility and reducing cognitive load.
+- Led design for 5+ cross-platform products using user-centered design methods, and built a reusable design system.
 
 **Hirai.io**, UI/UX Designer  
 _Mar 2025 – Jul 2025_
 
-- Analyzed AI-driven recruitment workflows to reduce candidate screening time by 35% through information hierarchy optimization.
-- Validated design hypotheses via interactive prototyping, achieving a 90% Task Success Rate before production.
+- Redesigned the information hierarchy of an AI-driven recruitment platform and validated the designs through usability testing with interactive prototypes.
+
+**Eduvoyage**, Co-Founder  
+_Nov 2025 – Jul 2026_
+
+- Built the platform and internal management system for a study-abroad mentoring service.
 
 **Tokopedia Academy**, Student Tech Hub Ambassador  
 _Jun 2023 – Oct 2024_
@@ -164,12 +134,9 @@ _Dec 2021 – Aug 2024_
 
 ## Achievements {#achievements}
 
-- **Gold Medal** – Seoul International Invention Fair 2024
-- **Special Award** – China Invention Association (2024)
-- **Startup Grant Recipient** – Secured funding of ~USD 977 from SOEs (2024)
-- **Champion** – National Poster Design Competition
-- **TOP 25** – Entrepreneur Competition LPDP (2021)
-- **TOP 150** – Social Project Innovillage (2022)
+- **Gold Medal**, Seoul International Invention Fair 2024, for a chatbot that helps nurses prepare for the national nursing competency exam (UKOM).
+- **Special Award**, China Invention Association, 2024.
+- **Startup Grant** from state-owned enterprises (about USD 977), 2024.
 
 </section>
 
@@ -321,6 +288,7 @@ _Dec 2021 – Aug 2024_
       <li><i class="fas fa-chart-simple" aria-hidden="true"></i>Seaborn</li>
       <li><i class="fas fa-brain" aria-hidden="true"></i>Machine Learning</li>
       <li><i class="fas fa-terminal" aria-hidden="true"></i>Prompt Engineering</li>
+      <li><i class="fas fa-plug" aria-hidden="true"></i>Gemini &amp; OpenAI APIs</li>
       <li><i class="fas fa-chart-line" aria-hidden="true"></i>Data Analysis</li>
     </ul>
   </div>
@@ -354,6 +322,7 @@ _Dec 2021 – Aug 2024_
       <li><i class="fab fa-golang" aria-hidden="true"></i>Golang</li>
       <li><i class="fas fa-bolt" aria-hidden="true"></i>FastAPI</li>
       <li><i class="fab fa-react" aria-hidden="true"></i>React</li>
+      <li><i class="fas fa-database" aria-hidden="true"></i>PostgreSQL</li>
       <li><i class="fas fa-database" aria-hidden="true"></i>MySQL</li>
       <li><i class="fas fa-fire" aria-hidden="true"></i>Firebase</li>
       <li><i class="fas fa-cloud" aria-hidden="true"></i>Supabase</li>
@@ -361,7 +330,7 @@ _Dec 2021 – Aug 2024_
       <li><i class="fab fa-docker" aria-hidden="true"></i>Docker</li>
       <li><i class="fas fa-network-wired" aria-hidden="true"></i>N8N</li>
       <li><i class="fab fa-java" aria-hidden="true"></i>Java</li>
-      <li><i class="fas fa-leaf" aria-hidden="true"></i>Spring</li>
+      <li><i class="fas fa-leaf" aria-hidden="true"></i>Spring Boot</li>
     </ul>
   </div>
   <div class="skill-group">

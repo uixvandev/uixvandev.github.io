@@ -1,0 +1,45 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+{%- assign all_projects = site.portfolio | sort: "order" -%}
+{%- for p in all_projects -%}
+  {%- if p.url == page.url -%}
+    {%- assign prev_index = forloop.index0 | minus: 1 -%}
+    {%- assign next_index = forloop.index0 | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if prev_index >= 0 -%}{%- assign prev_project = all_projects[prev_index] -%}{%- endif -%}
+{%- assign next_project = all_projects[next_index] -%}
+
+<main id="main" class="home" role="main">
+<div class="home__content">
+<article class="card project-detail">
+  <header class="project-head">
+    <div class="project-head__text">
+      <p class="note">{{ page.year }}</p>
+      <h1 class="hero__name">{{ page.title | upcase }}</h1>
+      <p class="project-head__lead">{{ page.subtitle }}</p>
+      <p class="hint">{{ page.role }}</p>
+    </div>
+    <div class="project-head__media">
+      {% include project-cover.html project=page %}
+    </div>
+  </header>
+
+  {{ content }}
+
+  <nav class="project-nav" aria-label="More projects">
+    {%- if prev_project %}
+    <a class="project-nav__link" href="{{ prev_project.url | relative_url }}"><span class="hint">Previous project</span>{{ prev_project.title }}</a>
+    {%- endif %}
+    <a class="project-nav__link project-nav__link--all" href="{{ '/projects/' | relative_url }}"><span class="hint">Back to</span>All projects</a>
+    {%- if next_project %}
+    <a class="project-nav__link" href="{{ next_project.url | relative_url }}"><span class="hint">Next project</span>{{ next_project.title }}</a>
+    {%- endif %}
+  </nav>
+</article>
+</div>
+</main>

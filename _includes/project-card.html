@@ -1,0 +1,8 @@
+{%- assign p = include.project -%}
+<article class="glass project">
+{% include project-cover.html project=p lazy=true %}
+<h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+<p><strong>{{ p.role }}</strong></p>
+<p class="hint">{{ p.year }} · {{ p.stack | join: ", " }}</p>
+<p>{{ p.excerpt }}</p>
+</article>
