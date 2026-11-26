@@ -14,7 +14,7 @@ title_separator: "-"
 name: &name "Irfan Wahendra"
 description: &description "Information Systems Graduate • Applied AI & Intelligent Systems"
 url:
-  https://uixvandev.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+  https://irfanwahendra.com # Must match CNAME: main.min.js loads as a module, and a cross-domain redirect is blocked by CORS. The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
   # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl: "" # the subpath of your site, e.g. "/blog"
 repository: "uixvandev/uixvandev.github.io"
