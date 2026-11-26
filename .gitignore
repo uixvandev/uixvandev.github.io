@@ -1,6 +1,8 @@
 # Ignore the contents of the _site directory and other cache directories
 _site/
 .sass-cache/
+.jekyll-cache/
+.jekyll-metadata
 
 # Ignore the directory for local files during development
 local/
@@ -19,3 +21,9 @@ package-lock.json
 # Ignore folders related to IDEs
 .vscode/
 .gstack/
+
+# Ignore macOS Finder metadata
+.DS_Store
+
+# Ignore personal Claude Code settings (shared settings.json stays tracked)
+.claude/settings.local.json
