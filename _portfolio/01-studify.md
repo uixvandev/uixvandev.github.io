@@ -7,7 +7,7 @@ order: 1
 year: "2026"
 role: "Solo Developer"
 stack: ["React Router", "TypeScript", "Supabase", "DeepSeek API", "Zod"]
-cover: "" # e.g. /images/projects/studify.jpg
+cover: "/images/projects/studify.webp" # e.g. /images/projects/studify.jpg
 excerpt: "A scholarship preparation workspace that uses an LLM to turn official scholarship pages and PDF guides into checklists, with every requirement linked to its source text."
 ---
 
@@ -18,6 +18,8 @@ excerpt: "A scholarship preparation workspace that uses an LLM to turn official 
 Scholarship guides are long, spread across web pages and PDFs, and easy to misread. In Studify, an applicant submits an official scholarship page or PDF guide and gets back a checklist of requirements. Each requirement is linked to the exact text in the source it came from. The applicant reviews the list, turns it into tasks, confirms the deadline, and tracks progress until submission.
 
 Studify is an MVP that I build and maintain on my own.
+
+{% include project-figure.html src="/images/projects/studify-dashboard.webp" alt="Studify dashboard" caption="The dashboard: every scholarship being prepared, with its deadline, progress, and items that still need review." %}
 
 </section>
 
@@ -31,6 +33,8 @@ I built the whole system myself: product design, frontend, backend, database, th
 - Every response is validated against a schema. When validation fails, the error goes back to the model for one repair attempt. Malformed items are fixed or dropped, so one bad item does not fail the whole analysis.
 - Each excerpt is matched against the source text and highlighted in a source view. When an excerpt cannot be found in the source, the app shows a warning, because the model may have cited something that is not there.
 - Results start in a Needs Review state, and deadline reminders only start after the applicant confirms the deadline.
+
+{% include project-figure.html src="/images/projects/studify-application.webp" alt="Studify application detail page" caption="One scholarship application: the requirements extracted from the official guide, the tasks made from them, and the deadline the applicant confirmed." %}
 
 </section>
 

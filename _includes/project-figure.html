@@ -1,0 +1,16 @@
+{%- comment -%}
+  Screenshot with a caption inside a project section.
+  Usage: {% include project-figure.html src="/images/projects/x.webp" alt="..." caption="..." %}
+  Until the image file exists, an honest "screenshot coming soon" placeholder is shown.
+{%- endcomment -%}
+{%- assign fig_found = site.static_files | where: "path", include.src | first -%}
+<figure class="project-figure">
+{%- if fig_found %}
+<a href="{{ include.src | relative_url }}"><img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy"></a>
+{%- else %}
+<div class="project__media project__media--placeholder" role="img" aria-label="Screenshot coming soon: {{ include.alt }}">
+<span class="project__placeholder-note" aria-hidden="true">screenshot coming soon</span>
+</div>
+{%- endif %}
+<figcaption class="hint">{{ include.caption }}</figcaption>
+</figure>

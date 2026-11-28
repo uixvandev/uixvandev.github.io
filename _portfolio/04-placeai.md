@@ -7,7 +7,7 @@ order: 4
 year: "2024"
 role: "iOS Developer"
 stack: ["SwiftUI", "Gemini API"]
-cover: "" # e.g. /images/projects/placeai.jpg
+cover: "/images/projects/placeai.webp"
 excerpt: "An iOS app that asks Gemini for activity ideas in West Sumatra and turns the answer into structured data for a native list."
 ---
 

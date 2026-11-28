@@ -10,7 +10,7 @@ layout: default
       <p class="note">my name is</p>
       <h1 class="hero__name">{{ site.author.name | upcase }}</h1>
       <p class="hero__headline">
-        Exploring how AI can help teams build better products.
+        Exploring how AI can help people learn, in ways they can trust.
       </p>
 
       <ul class="hero__tags">
@@ -31,7 +31,12 @@ layout: default
 
     {% include hero-stack.html %}
 
-    <svg class="hero__cursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg
+      class="hero__cursor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M4 2 L4 19 L8.5 15 L11.5 21.5 L14 20.5 L11 14.5 L17 14.5 Z" />
     </svg>
   </header>
@@ -65,7 +70,7 @@ layout: default
           if (entry.isIntersecting) activate(entry.target);
         });
       },
-      { rootMargin: "-30% 0px -60% 0px" }
+      { rootMargin: "-30% 0px -60% 0px" },
     );
 
     pairs.forEach(function (p) {

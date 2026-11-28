@@ -7,7 +7,7 @@ order: 3
 year: "2025"
 role: "CTO / Co-Founder"
 stack: ["Supabase", "TypeScript", "OpenAI API", "Gemini API", "n8n"]
-cover: "/images/teamly.jpg"
+cover: "/images/projects/teamly.jpg"
 excerpt: "A platform that matches early-stage founders and collaborators by role, skills, and values, using LLM-based profile matching."
 ---
 

@@ -1,0 +1,18 @@
+# Remix Icon class for each tech stack chip (https://remixicon.com).
+# Brand icon when Remix Icon has one; otherwise an icon for what the tool does.
+# Any item not listed here falls back to "default".
+default: ri-code-s-slash-line
+"React Router": ri-reactjs-line
+"React": ri-reactjs-line
+"TypeScript": ri-code-s-slash-line      # no TypeScript brand icon in Remix Icon
+"Supabase": ri-supabase-line
+"DeepSeek API": ri-deepseek-line
+"Zod": ri-shield-check-line             # schema validation
+"SwiftUI": ri-apple-line                # Apple's UI framework
+"Golang": ri-server-line                # backend service; no Go brand icon in Remix Icon
+"Gemini API": ri-gemini-line
+"OpenAI API": ri-openai-line
+"n8n": ri-flow-chart                    # workflow automation
+"Figma": ri-figma-line
+"Android": ri-android-line
+"User-Centered Design": ri-user-heart-line

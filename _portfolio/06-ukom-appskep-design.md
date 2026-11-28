@@ -7,7 +7,7 @@ order: 6
 year: "2023"
 role: "UI/UX Designer"
 stack: ["Figma", "User-Centered Design"]
-cover: "" # e.g. /images/projects/appskep-web.jpg
+cover: "/images/projects/appskep.webp"
 excerpt: "UI/UX design for Appskep's web platform, where health-science students take try-out exams and join tutoring for their national competency exam."
 ---
 

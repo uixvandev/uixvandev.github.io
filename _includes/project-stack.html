@@ -1,5 +1,6 @@
 <ul class="chips">
 {%- for item in page.stack %}
-<li>{{ item }}</li>
+{%- assign icon = site.data.stack_icons[item] | default: site.data.stack_icons.default %}
+<li><i class="{{ icon }}" aria-hidden="true"></i>{{ item }}</li>
 {%- endfor %}
 </ul>

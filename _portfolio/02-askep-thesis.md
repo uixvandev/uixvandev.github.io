@@ -7,7 +7,7 @@ order: 2
 year: "2026"
 role: "iOS Developer & Researcher"
 stack: ["SwiftUI", "Golang", "React", "Gemini API"]
-cover: "" # e.g. /images/projects/askep.jpg
+cover: "/images/projects/askep.webp"
 excerpt: "A native iOS app for health-science students preparing for the national competency exam (UKOM), with an LLM chatbot that explains exam questions."
 ---
 

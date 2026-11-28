@@ -739,14 +739,50 @@ html[data-theme="dark"] .home__content .card .project {
   color: var(--ink-soft);
 }
 
-/* Project page header: text leads, the cover supports it from the side */
+/* Project page header: text first, cover below it at its own proportions */
 .home__content .project-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 1.5rem 2rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 
   .project__media {
+    margin: 0;
+  }
+
+  /* the frame follows the image instead of cropping it to 16:10 */
+  img.project__media {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* no image yet: keep the placeholder as a short banner */
+  .project__media--placeholder {
+    aspect-ratio: 16 / 5;
+  }
+}
+
+/* Screenshots inside a project section: full width of the content column,
+   at the image's own proportions; the image links to the full-size file */
+.home__content .project-figure {
+  margin: 0.25rem 0 1rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--glass-edge);
+  }
+
+  /* the base theme gives captions a serif face; keep the site's text font */
+  figcaption {
+    margin: 0.6rem 0 0;
+    font-family: inherit;
+  }
+
+  .project__media--placeholder {
+    aspect-ratio: 16 / 7;
     margin: 0;
   }
 }
@@ -764,12 +800,6 @@ html[data-theme="dark"] .home__content .card .project {
   line-height: 1.35;
   color: var(--ink);
   margin: 0 0 0.5rem;
-}
-
-@media (max-width: 720px) {
-  .home__content .project-head {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Project page body: one card, sections divided by a hairline.

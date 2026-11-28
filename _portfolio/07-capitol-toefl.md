@@ -1,23 +1,21 @@
 ---
-title: "Capitol TOEFL & APPS CPNS"
-subtitle: "Designing two online test preparation platforms"
+title: "Capitol TOEFL"
+subtitle: "Designing an online TOEFL tutoring and prediction test platform"
 collection: portfolio
 layout: project
 order: 7
-year: "2022 and 2024"
+year: "2022"
 role: "UI/UX Designer"
 stack: ["Figma", "User-Centered Design"]
-cover: "" # e.g. /images/projects/exam-prep.jpg
-excerpt: "UI/UX design for a TOEFL tutoring platform with prediction tests, and for a civil servant (CPNS) exam preparation platform."
+cover: "/images/projects/capitol.webp"
+excerpt: "UI/UX design for a platform that offers intensive TOEFL tutoring and TOEFL ITP prediction tests."
 ---
 
 <section class="project-section" markdown="1">
 
 ## Project Overview
 
-Capitol TOEFL (2022) offers intensive TOEFL tutoring and TOEFL ITP prediction tests. It was my first project working with a team.
-
-APPS CPNS (2024) helps candidates prepare for Indonesia's civil servant (CPNS) selection exam with test simulations, question banks, learning materials, and progress tracking.
+Capitol TOEFL offers intensive TOEFL tutoring and TOEFL ITP prediction tests. It was my first project working with a team.
 
 </section>
 
@@ -27,7 +25,6 @@ APPS CPNS (2024) helps candidates prepare for Indonesia's civil servant (CPNS) s
 
 - Researched the problems learners face and what they expect from an online test preparation platform.
 - Designed the exam flows, dashboards, and result and discussion pages, with a focus on clear navigation and information structure.
-- For APPS CPNS, designed the landing page and the exam dashboard, and iterated on them to improve usability.
 
 </section>
 
@@ -52,6 +49,5 @@ APPS CPNS (2024) helps candidates prepare for Indonesia's civil servant (CPNS) s
 ## Links
 
 - [Capitol TOEFL](https://bit.ly/capitoltoefl)
-- [APPS CPNS](https://bit.ly/appscpns)
 
 </section>

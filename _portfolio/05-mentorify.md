@@ -7,7 +7,7 @@ order: 5
 year: "2023"
 role: "UI/UX Designer & Mobile Developer"
 stack: ["Figma", "Android"]
-cover: "" # e.g. /images/projects/mentorify.jpg
+cover: "/images/projects/mentorify.webp"
 excerpt: "An Android app that lets university students book mentoring sessions, designed through interviews, surveys, and usability testing."
 ---
 

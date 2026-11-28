@@ -12,7 +12,9 @@ redirect_from:
 
 <p class="note">about me</p>
 
-I am an Information Systems graduate who designs and builds applications with LLM integration end to end, from the user interface to backend services. I am currently the first IT hire at a dental clinic group with 8 branches, building its internal systems from scratch. I am preparing for graduate study in applied AI, where I want to build AI applications that are reliable and that people can understand and trust.
+Information Systems graduate who designs and builds AI-powered applications end to end, from user interface to backend services and LLM
+integration. Currently the first IT hire at a multi-branch dental clinic group, building its internal systems from scratch. Seeking graduate study in
+applied AI to develop reliable, intelligent, and human-centered AI applications.
 
 </section>
 
@@ -42,6 +44,7 @@ I am an Information Systems graduate who designs and builds applications with LL
   <li><i class="fas fa-diagram-project" aria-hidden="true"></i>AI Agents</li>
   <li><i class="fas fa-comments" aria-hidden="true"></i>Reliable Conversational Systems</li>
   <li><i class="fas fa-user-group" aria-hidden="true"></i>Human-AI Interaction</li>
+  <li><i class="fas fa-graduation-cap" aria-hidden="true"></i>AI for Education</li>
 </ul>
 
 </section>
